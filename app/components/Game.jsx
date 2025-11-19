@@ -15,7 +15,7 @@ const RUNE_WEIGHTS = [
 const MAX_HAND_SIZE = 6;
 const INITIAL_ESSENCE = 5;
 const INITIAL_HP = 10;
-const ENEMY_INITIAL_HP = 15;
+const ENEMY_INITIAL_HP = 30;
 
 const ESSENCE_COST_REROLL = 2;
 const ESSENCE_COST_EXTRA_RUNE = 1;
@@ -100,7 +100,7 @@ export default function Game() {
     useEffect(() => {
         setHand(createInitialHand());
         setCurrentOperation(generateOperation());
-        setMessage("Selecione runas para igualar o resultado do feitiço.");
+        setMessage("Selecione runas para invocar o resultado do feitiço.");
         setIsClientLoaded(true);
     }, []);
 
@@ -166,7 +166,7 @@ export default function Game() {
         setTimeout(() => {
             setCurrentOperation(generateOperation());
             replenishHand();
-            if (!isGameOver) toast("Nova fenda aberta. Prepare seu feitiço.");
+            if (!isGameOver) setMessage("Nova fenda aberta. Prepare seu feitiço.");
         }, 1500);
     };
 
@@ -327,7 +327,7 @@ export default function Game() {
                     Sua Mão ({hand.length}/{MAX_HAND_SIZE})
                 </h3>
 
-                <div className="flex justify-center -space-x-8">
+                <div className="flex flex-wrap justify-center -space-x-8">
                     {hand.map((rune, index) => (
                         <div
                             key={rune.id}
